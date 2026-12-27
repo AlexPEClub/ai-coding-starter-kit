@@ -59,16 +59,17 @@ const { data } = await supabase
 For data that changes rarely (dashboard stats, config, categories):
 
 ```typescript
-import { unstable_cache } from 'next/cache'
+import { cacheLife } from 'next/cache'
 
-export const getCategories = unstable_cache(
-  async () => {
-    const { data } = await supabase.from('categories').select('*')
-    return data
-  },
-  ['categories'],          // Cache key
-  { revalidate: 3600 }    // Refresh every hour
-)
+// Needs `cacheComponents: true` in next.config.ts.
+// `supabase` must be a client without cookies: use this only for data shared by all users
+export async function getCategories() {
+  'use cache'
+  cacheLife('hours')
+  const { data, error } = await supabase.from('categories').select('id, name').limit(100)
+  if (error) throw error
+  return data
+}
 ```
 
 **When to cache:**

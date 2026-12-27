@@ -65,13 +65,13 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-### 6. Use in Middleware (Global)
+### 6. Use in Proxy (Global)
 ```typescript
-// middleware.ts
+// src/proxy.ts (called middleware.ts before Next.js 16)
 import { ratelimit } from '@/lib/rate-limit'
 import { NextRequest, NextResponse } from 'next/server'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // Only rate limit API routes
   if (request.nextUrl.pathname.startsWith('/api/')) {
     const ip = request.headers.get('x-forwarded-for') ?? 'anonymous'

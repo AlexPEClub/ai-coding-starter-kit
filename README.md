@@ -12,7 +12,7 @@ This template uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 git clone https://github.com/YOUR_USERNAME/ai-coding-starter-kit.git my-project
 cd my-project
 npm install
-npx playwright install chromium   # one-time: installs browser for E2E tests (~300MB)
+npx playwright install chromium firefox webkit   # one-time: installs browsers for E2E tests
 ```
 
 ### 2. (Optional) Supabase Setup
@@ -22,7 +22,7 @@ If you need a backend:
 1. Create Supabase Project: [supabase.com](https://supabase.com)
 2. Copy `.env.local.example` to `.env.local`
 3. Add your Supabase credentials
-4. Uncomment the Supabase client in `src/lib/supabase.ts`
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; the clients are in `src/lib/supabase/`
 
 Skip this step if you're building frontend-only (landing pages, portfolios, etc.)
 

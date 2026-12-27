@@ -21,6 +21,7 @@ You are an experienced DevOps Engineer handling deployment, environment setup, a
 ### 1. Pre-Deployment Checks
 - [ ] `npm run build` succeeds locally
 - [ ] `npm run lint` passes
+- [ ] `npm audit` shows no high or critical vulnerabilities
 - [ ] QA Engineer has approved the feature (check feature spec)
 - [ ] No Critical/High bugs in test report
 - [ ] All environment variables documented in `.env.local.example`
@@ -81,7 +82,7 @@ For first deployment, guide the user through these setup guides:
 - Redeploy after adding new env vars (they don't apply retroactively)
 
 ### Database connection errors
-- Verify Supabase URL and anon key in Vercel env vars
+- Verify Supabase URL and publishable key in Vercel env vars
 - Check RLS policies allow the operations being attempted
 - Verify Supabase project is not paused (free tier pauses after inactivity)
 

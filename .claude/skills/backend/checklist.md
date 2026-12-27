@@ -2,14 +2,14 @@
 
 ## Core Checklist
 - [ ] Checked existing tables/APIs via git before creating new ones
-- [ ] Database tables created in Supabase
+- [ ] Schema changes committed as migrations in `supabase/migrations/`
 - [ ] Row Level Security enabled on ALL new tables
 - [ ] RLS policies created for SELECT, INSERT, UPDATE, DELETE
 - [ ] Indexes created on performance-critical columns
 - [ ] Foreign keys set with appropriate ON DELETE behavior
 - [ ] All planned API endpoints implemented in `/src/app/api/`
 - [ ] Authentication verified (no access without valid session)
-- [ ] Input validation with Zod on all POST/PUT requests
+- [ ] Input validation with Zod on all POST, PUT, PATCH and DELETE requests
 - [ ] Meaningful error messages with correct HTTP status codes
 - [ ] No TypeScript errors in API routes
 - [ ] All endpoints tested manually

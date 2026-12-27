@@ -23,6 +23,10 @@ Key rules:
 - Implement loading, error, and empty states for all components
 - Ensure responsive design (mobile 375px, tablet 768px, desktop 1440px)
 - Use semantic HTML and ARIA labels for accessibility
+- Hiding a button is not access control: the server must enforce every permission
+- Never put secrets or service keys in client code; avoid `dangerouslySetInnerHTML`
+- Look up current APIs in `node_modules/next/dist/docs/` instead of relying on memory
 
 Read `.claude/rules/frontend.md` for detailed frontend rules.
+Read `.claude/rules/security.md` for security requirements.
 Read `.claude/rules/general.md` for project-wide conventions.

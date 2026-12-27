@@ -32,16 +32,17 @@ Use `AskUserQuestion` for:
 - What specific input validations are required?
 
 ### 3. Create Database Schema
-- Write SQL for new tables in Supabase SQL Editor
+- Write every schema change as a versioned migration in `supabase/migrations/` (create with `npx supabase migration new <name>`) and commit it; never change the schema only in the SQL Editor
+- Ask the user before applying a migration to a remote project
 - Enable Row Level Security on EVERY table
 - Create RLS policies for all CRUD operations
 - Add indexes on performance-critical columns (WHERE, ORDER BY, JOIN)
-- Use foreign keys with ON DELETE CASCADE where appropriate
+- Choose ON DELETE deliberately: RESTRICT for records that must be kept as evidence, CASCADE only for pure child data
 
 ### 4. Create API Routes
 - Create route handlers in `/src/app/api/`
 - Implement CRUD operations
-- Add Zod input validation on all POST/PUT endpoints
+- Add Zod input validation on all POST, PUT, PATCH and DELETE endpoints (body, route params and query)
 - Add proper error handling with meaningful messages
 - Always check authentication (verify user session)
 
@@ -76,8 +77,8 @@ If your context was compacted mid-task:
 ### Database Migration
 ```sql
 CREATE TABLE tasks (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE RESTRICT,
   title TEXT NOT NULL,
   status TEXT CHECK (status IN ('todo', 'in_progress', 'done')) DEFAULT 'todo',
   created_at TIMESTAMPTZ DEFAULT NOW()
@@ -86,7 +87,15 @@ CREATE TABLE tasks (
 ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Users see own tasks" ON tasks
-  FOR SELECT USING (auth.uid() = user_id);
+  FOR SELECT TO authenticated USING ((SELECT auth.uid()) = user_id);
+CREATE POLICY "Users insert own tasks" ON tasks
+  FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid()) = user_id);
+CREATE POLICY "Users update own tasks" ON tasks
+  FOR UPDATE TO authenticated
+  USING ((SELECT auth.uid()) = user_id)
+  WITH CHECK ((SELECT auth.uid()) = user_id);
+CREATE POLICY "Users delete own tasks" ON tasks
+  FOR DELETE TO authenticated USING ((SELECT auth.uid()) = user_id);
 
 CREATE INDEX idx_tasks_user_id ON tasks(user_id);
 CREATE INDEX idx_tasks_status ON tasks(status);

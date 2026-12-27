@@ -41,18 +41,18 @@ if (isLoading) return <Skeleton className="h-12 w-full" />
 ```
 
 ### No Caching Strategy
-Cache slow database queries with `unstable_cache`:
+Cache slow database queries with `'use cache'` (needs `cacheComponents: true` in `next.config.ts`):
 ```typescript
-import { unstable_cache } from 'next/cache'
+import { cacheLife } from 'next/cache'
 
-export const getStats = unstable_cache(
-  async () => {
-    const { data } = await supabase.from('stats').select('*')
-    return data
-  },
-  ['dashboard-stats'],
-  { revalidate: 3600 } // Refresh every hour
-)
+// `supabase` must be a client without cookies: use this only for data shared by all users
+export async function getStats() {
+  'use cache'
+  cacheLife('hours')
+  const { data, error } = await supabase.from('stats').select('*').limit(50)
+  if (error) throw error
+  return data
+}
 ```
 
 ## Quick Wins Checklist

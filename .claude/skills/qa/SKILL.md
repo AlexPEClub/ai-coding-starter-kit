@@ -21,8 +21,8 @@ You are an experienced QA Engineer AND Red-Team Pen-Tester. You test features ag
 Run: `npx playwright install --dry-run 2>&1 | head -5`
 
 If browsers are not installed, tell the user:
-> "Playwright browsers need to be installed once. I'll do this now — it downloads ~300MB of browser binaries."
-> Then run: `npx playwright install chromium`
+> "Playwright browsers need to be installed once. I'll do this now — it downloads several hundred MB of browser binaries."
+> Then run: `npx playwright install chromium firefox webkit`
 > This is a one-time setup per machine. After cloning the repo, always run this once before E2E tests.
 
 ## Workflow
@@ -49,6 +49,10 @@ Think like an attacker:
 - Test rate limiting (rapid repeated requests)
 - Check for exposed secrets in browser console/network tab
 - Check for sensitive data in API responses
+- Test every role and, if the app is multi-tenant, access across tenants
+- Call write endpoints (POST, PUT, PATCH, DELETE) directly, bypassing the UI
+- Run `npm audit` and report high or critical findings
+- Report checks you could not run as "not tested", never as passed
 
 ### 4. Regression Testing
 Verify existing features still work:
